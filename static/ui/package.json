@@ -10,7 +10,7 @@
     "@forge/bridge": "^7.4.0"
   },
   "devDependencies": {
-    "vite": "^7.0.0"
+    "vite": "^8.4.0"
   },
   "overrides": {
     "linkify-it": "^5.0.1",
