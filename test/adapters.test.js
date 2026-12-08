@@ -119,9 +119,13 @@ test('index.js and trigger.js use the real `route` tag (plain strings throw at r
   // @forge/api v5: requestJira/requestConfluence with a plain string throws
   // "You must create your route using the 'route' export..." (seen live
   // 2026-11-16). Guard the call sites, not just the adapter.
+  // WO-1 (kvs migration): `route` still comes from @forge/api, but `storage` moved to
+  // @forge/kvs (Atlassian removed it from @forge/api 8, CHANGE-3252) —
+  // imported as `kvs as storage` so the call sites stay unchanged.
   for (const f of ['../src/index.js', '../src/trigger.js']) {
     const src = readFileSync(new URL(f, import.meta.url), 'utf8');
-    assert.match(src, /import api, \{ route, storage \} from '@forge\/api'/);
+    assert.match(src, /import api, \{ route \} from '@forge\/api'/);
+    assert.match(src, /import \{ kvs as storage \} from '@forge\/kvs'/);
     // 0.6.0: the adapter also takes `storage` (docsReady marker read).
     assert.match(src, /createForgeAdapter\(api, route(, storage)?\)/);
     assert.doesNotMatch(src, /request(Jira|Confluence)\('/);
