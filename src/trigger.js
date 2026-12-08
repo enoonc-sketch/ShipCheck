@@ -29,7 +29,13 @@
 // live run must be watched on T's developer site.
 //
 // Costs $0: pure rule-based digest, no Forge LLM, no Rovo, no paid API.
-import api, { route, storage } from '@forge/api';
+//
+// NOTE: `storage` comes from @forge/kvs, not @forge/api — Atlassian
+// removed the legacy storage module from @forge/api 8 (CHANGE-3252).
+// The `kvs` object exposes the same get/set/delete/getSecret/
+// setSecret/deleteSecret surface this file uses.
+import api, { route } from '@forge/api';
+import { kvs as storage } from '@forge/kvs';
 import { scoreRelease } from './scoring.js';
 import { buildDigest, digestToAdf, shouldSendDigest, diffBlockers, decidePush } from './digest.js';
 import {

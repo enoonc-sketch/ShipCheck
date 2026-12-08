@@ -19,11 +19,15 @@
 // throws; the esbuild CJS bundle loads fine, which is why local tests
 // never caught it — index.js is not covered by the local suite).
 // `makeResolver` is a real named export and works in ESM and CJS alike,
-// so the handlers are declared through it. `api` / `storage` from
-// @forge/api are unaffected (asApp/storage are named exports and work
-// in ESM — verified the same way).
+// so the handlers are declared through it. `api` from @forge/api is
+// unaffected (asApp is a named export and works in ESM — verified the
+// same way). `storage` is NOT from @forge/api any more: Atlassian removed
+// the legacy storage module from @forge/api 8 (CHANGE-3252, after the
+// 2025-12-01 deprecation) — it now lives in @forge/kvs, imported below
+// as `storage` so the 66 call sites stay untouched.
 import { makeResolver } from '@forge/resolver';
-import api, { route, storage } from '@forge/api';
+import api, { route } from '@forge/api';
+import { kvs as storage } from '@forge/kvs';
 import { scoreRelease, explainScore } from './scoring.js';
 import { generateReleaseNotes } from './release-notes.js';
 import { createForgeAdapter } from './adapters.js';
