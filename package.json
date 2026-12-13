@@ -2,7 +2,7 @@
   "dependencies": {
     "@forge/api": "^8.5.1",
     "@forge/bridge": "^7.4.0",
-    "@forge/kvs": "^2.1.3",
+    "@forge/kvs": "^2.1.4",
     "@forge/resolver": "^2.0.2"
   },
   "description": "ShipCheck — release readiness for Jira teams (Codegeist 2026 entry skeleton)",
