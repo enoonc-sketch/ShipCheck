@@ -2,7 +2,7 @@
 
 ShipCheck is a Forge app that runs entirely on Atlassian Forge
 infrastructure inside your Atlassian Cloud site. It runs no servers
-of its own, and the vendor operates no infrastructure
+of its own, and the vendor (JEE LOOUD) operates no infrastructure
 for the app.
 
 ## Data storage
@@ -63,7 +63,6 @@ nothing to any analytics or advertising service.
 
 ## Reporting a security issue
 
-If you find a security problem in ShipCheck, report it through
-GitHub's private vulnerability reporting for this repository, with a
-description of the issue. Please do not open a public issue for a
-security report.
+If you find a security problem in ShipCheck, email
+enoonc@gmail.com with a description of the issue. Please do not
+open a public issue for a security report.

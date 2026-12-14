@@ -28,4 +28,4 @@ Source-available for evaluation; see [TERMS.md](TERMS.md). No separate open-sour
 
 ---
 
-*Built with [Muse](https://muse.ai). Feedback via GitHub Issues is welcome.*
+*Built with [Muse](https://muse.ai) by JEE LOOUD. Feedback via GitHub Issues is welcome.*
